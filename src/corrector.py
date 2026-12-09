@@ -15,7 +15,8 @@ DEFAULT = {"freq": 0.55, "char": 0.6, "ctx": 0.45, "margin": 0.4}
 
 
 class Corrector:
-    def __init__(self, rows, names=(), config=None, frequency=None, languages=None, char_state=None, word_state=None):
+    def __init__(self, rows, names=(), config=None, frequency=None, languages=None, char_state=None, word_state=None,
+                 loan_morphology=True):
         if frequency is None:
             languages = {lang: Counter(words.split()) for lang, words in SEED.items()}
             frequency = languages["kk"] + languages["ru"]
@@ -29,14 +30,14 @@ class Corrector:
         self.frequency = frequency
         self.names = frozenset(names)
         self.config = config or {model: dict(DEFAULT) for model in MODELS}
-        self.generator = CandidateGenerator(frequency)
+        self.generator = CandidateGenerator(frequency, languages["ru"] if loan_morphology else None)
         self.character = CharacterLM(frequency, char_state)
         self.word = WordLM((words for row in rows for words in chunks(row["text"])), frequency, word_state)
 
     @classmethod
-    def load(cls, path):
+    def load(cls, path, *, loan_morphology=True):
         with gzip.open(Path(path), "rt", encoding="utf-8") as file:
-            return cls(**json.load(file))
+            return cls(**json.load(file), loan_morphology=loan_morphology)
 
     def save(self, path):
         state = {"rows": [], "names": sorted(self.names), "config": self.config,
@@ -67,16 +68,20 @@ class Corrector:
         for group in groups:
             words = [t.key if not t.protected else "<unk>" for t in group]
             for index, token in enumerate(group):
-                if not eligible(token, self.frequency, self.names, index == 0, self.languages["ru"]):
+                case = self.generator.loan_case(token.key) if model != "no_language_morphology" else None
+                if not eligible(token, self.frequency, self.names, index == 0, self.languages["ru"],
+                                case_form=case.form if case else None):
                     continue
                 ranked = rank(self, words, index, model, params)
                 if not ranked:
                     continue
                 best = ranked[0][0]
+                case_match = case is not None and best == case.form
                 alternatives = []
                 for candidate, score in ranked[:3]:
                     alternatives.append({"text": restore_case(token.text, candidate),
-                                         "language": detect(candidate, self.languages),
+                                         "language": "mixed" if case and candidate == case.form
+                                         else detect(candidate, self.languages),
                                          "edit_distance": distances(token.key, candidate)[1],
                                          "rank_score": round(score, 3)})
                 spacing = ranked[0][1] - ranked[1][1] if len(ranked) > 1 else None
@@ -87,7 +92,8 @@ class Corrector:
                     "alternatives": alternatives,
                     "score_gap": spacing, "safe_restore": safe_restore,
                     "auto": safe_restore or spacing is None or spacing > params["margin"],
-                    "reason": "Kazakh letter restoration" if fold(best) == fold(token.key) else "Possible spelling error",
+                    "reason": f"Kazakh {case.case} ending on a Russian stem" if case_match else
+                    "Kazakh letter restoration" if fold(best) == fold(token.key) else "Possible spelling error",
                 })
         corrected = text
         for item in reversed(suggestions):

@@ -19,7 +19,11 @@ def weights(model, params):
 
 def rank(engine, words, index, model, params):
     observed = words[index]
-    candidates = engine.generator.candidates(observed)
+    candidates = set(engine.generator.candidates(observed))
+    case = engine.generator.loan_case(observed) if model != "no_language_morphology" else None
+    case_candidate = case.form if case and case.form != observed else None
+    if case_candidate:
+        candidates.add(case_candidate)
     language = neighboring_language(words, index, engine.languages)
     char_weight, context_weight, language_features = weights(model, params)
     left = words[max(0, index-2):index]
@@ -32,7 +36,7 @@ def rank(engine, words, index, model, params):
             return -edit
         # Restore characteristic letters as one likely keyboard event.
         distance = 0.35 if fold(observed) == fold(candidate) else osa
-        value = -2.4 * distance + params["freq"] * log1p(engine.frequency[candidate])
+        value = -2.4 * distance + params["freq"] * log1p(engine.frequency.get(candidate, 0))
         if char_weight:
             value += char_weight * engine.character.score(candidate)
         if context_weight:
@@ -44,4 +48,9 @@ def rank(engine, words, index, model, params):
             value += suffix_bonus(observed, candidate, engine.languages)
         return value
 
-    return sorted(((candidate, score(candidate)) for candidate in candidates), key=lambda item: (-item[1], item[0]))
+    scores = {candidate: score(candidate) for candidate in candidates}
+    if case_candidate and model != "baseline":
+        # The supplied ending identifies the case. At this point the rule
+        # has an attested, unchanged stem and a single compatible allomorph.
+        scores[case_candidate] = max(scores.values()) + params["margin"] + 1
+    return sorted(scores.items(), key=lambda item: (-item[1], item[0]))

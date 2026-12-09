@@ -87,7 +87,9 @@ def run():
     clean_engine = Corrector(clean_training, names)
     frequency, languages = clean_engine.frequency, clean_engine.languages
     del clean_engine
-    engine = Corrector(training, names, frequency=frequency, languages=languages)
+    # Reproduce the original benchmark. Evaluate productive case generation
+    # separately on the same saved model, without tuning on the test sets.
+    engine = Corrector(training, names, frequency=frequency, languages=languages, loan_morphology=False)
     natural_pairs = [(normalize(r["observed"]), normalize(r["gold"])) for r in natural]
     validation = synthetic(splits["validation"], 230, frequency, 377, natural_pairs)
     seen = [(normalize(r["observed"]), normalize(r["gold"])) for r in validation + natural]

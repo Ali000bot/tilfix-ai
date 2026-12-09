@@ -3,12 +3,14 @@ from functools import lru_cache
 from rapidfuzz import process
 from rapidfuzz.distance import Levenshtein, OSA
 from .language_detector import fold
+from .morphology import loan_case
 
 
 class CandidateGenerator:
     """Generate the same pool for each ranker, with OSA radius and fold matches."""
 
-    def __init__(self, vocabulary):
+    def __init__(self, vocabulary, russian_forms=None):
+        self.russian_forms = russian_forms or {}
         self.by_length = defaultdict(list)
         self.by_fold = defaultdict(list)
         for word in sorted(vocabulary):
@@ -24,6 +26,9 @@ class CandidateGenerator:
         matches.update(self.by_fold.get(fold(word), ()))
         matches.discard(word)
         return tuple(sorted(matches))
+
+    def loan_case(self, word):
+        return loan_case(word, self.russian_forms)
 
 
 def distances(word, candidate):

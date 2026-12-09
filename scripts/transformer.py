@@ -69,7 +69,7 @@ def data(path):
 
 
 def run(shortlist, device):
-    corrector = Corrector.load("models/tilfix.json.gz")
+    corrector = Corrector.load("models/tilfix.json.gz", loan_morphology=False)
     reranker = Reranker(device)
 
     def score_rows(rows):
