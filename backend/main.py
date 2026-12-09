@@ -17,6 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 async def lifespan(app):
     app.state.corrector = Corrector.load(ROOT / "models/tilfix.json.gz")
     app.state.metrics = json.loads((ROOT / "results/summary.json").read_text(encoding="utf-8"))
+    morphology_metrics = ROOT / "results/loan_morphology_comparison.json"
+    if morphology_metrics.is_file():
+        app.state.metrics["loan_morphology"] = json.loads(morphology_metrics.read_text(encoding="utf-8"))
     yield
 
 

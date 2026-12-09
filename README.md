@@ -20,6 +20,12 @@ Open [the editor](http://127.0.0.1:8000) or [the OpenAPI documentation](http://1
 
 Use **Input** to edit, **Check spelling** to analyze, and **Review** to accept or ignore alternatives. Copy uses only accepted corrections. **Compare** shows the automatic preview from both engines. **Benchmark** gives held-out results. Language tags include an ambiguous label for shared words and a Latin-script label for English-like tokens.
 
+### Genitive and dative endings on Russian stems
+
+The **Case endings** example demonstrates `банкқа → банкке` and `клубдын → клубтың`. When the Russian stem is attested and the observed ending identifies the case, the engine can generate a form missing from the whole-word dictionary. The engine keeps correctly inflected forms. Whole words already in the dictionary and protected tokens retain their normal handling.
+
+The original model benchmark is kept for reproducibility. The new **Genitive and dative morphology** table in **Benchmark** compares the same context checkpoint before and after enabling case generation. Reproduce the comparison with `python -m scripts.compare_loan_morphology`. See [the case morphology report](docs/LOAN_MORPHOLOGY_RU.md) for counts, sources and limitations.
+
 ## Reproduce
 
 ```sh

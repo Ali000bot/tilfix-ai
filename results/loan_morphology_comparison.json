@@ -1,0 +1,136 @@
+{
+  "before": {
+    "natural_krcs": {
+      "n": 119,
+      "has_gold": 0.6890756302521008,
+      "top1": 0.6722689075630253,
+      "top3": 0.6890756302521008,
+      "live_top1": 0.5798319327731093,
+      "applied_correct": 0.5378151260504201,
+      "overcorrection_rate": null,
+      "sentence_exact": null,
+      "mean_ms": 30.715171007231174
+    },
+    "synthetic": {
+      "n": 650,
+      "has_gold": 0.8584615384615385,
+      "top1": 0.7953846153846154,
+      "top3": 0.8461538461538461,
+      "live_top1": 0.7584615384615384,
+      "applied_correct": 0.6261538461538462,
+      "overcorrection_rate": 0.0358800428418422,
+      "sentence_exact": 0.41846153846153844,
+      "mean_ms": 17.271987936423663
+    },
+    "natural_suffix": {
+      "n": 4,
+      "has_gold": 0,
+      "top1": 0,
+      "top3": 0,
+      "live_top1": 0,
+      "applied_correct": 0,
+      "overcorrection_rate": null,
+      "sentence_exact": null,
+      "mean_ms": 34.52734374150168
+    },
+    "authored": {
+      "n": 33,
+      "has_gold": 0.21212121212121213,
+      "top1": 0.12121212121212122,
+      "top3": 0.12121212121212122,
+      "live_top1": 0.09090909090909091,
+      "applied_correct": 0.06060606060606061,
+      "overcorrection_rate": null,
+      "sentence_exact": null,
+      "mean_ms": 5.689092266204005
+    },
+    "authored_genitive": {
+      "n": 16,
+      "has_gold": 0.25,
+      "top1": 0.125,
+      "top3": 0.125,
+      "live_top1": 0.125,
+      "applied_correct": 0.125
+    },
+    "authored_dative": {
+      "n": 17,
+      "has_gold": 0.17647058823529413,
+      "top1": 0.11764705882352941,
+      "top3": 0.11764705882352941,
+      "live_top1": 0.058823529411764705,
+      "applied_correct": 0.0
+    },
+    "authored_clean": {
+      "n": 24,
+      "flagged": 4,
+      "changed": 2
+    }
+  },
+  "after": {
+    "natural_krcs": {
+      "n": 119,
+      "has_gold": 0.7142857142857143,
+      "top1": 0.6974789915966386,
+      "top3": 0.7142857142857143,
+      "live_top1": 0.6050420168067226,
+      "applied_correct": 0.5630252100840336,
+      "overcorrection_rate": null,
+      "sentence_exact": null,
+      "mean_ms": 32.22504705435743
+    },
+    "synthetic": {
+      "n": 650,
+      "has_gold": 0.8584615384615385,
+      "top1": 0.7953846153846154,
+      "top3": 0.8461538461538461,
+      "live_top1": 0.7584615384615384,
+      "applied_correct": 0.6261538461538462,
+      "overcorrection_rate": 0.03561228132809711,
+      "sentence_exact": 0.41846153846153844,
+      "mean_ms": 18.086566044948995
+    },
+    "natural_suffix": {
+      "n": 4,
+      "has_gold": 0.75,
+      "top1": 0.75,
+      "top3": 0.75,
+      "live_top1": 0.75,
+      "applied_correct": 0.75,
+      "overcorrection_rate": null,
+      "sentence_exact": null,
+      "mean_ms": 69.7150832565967
+    },
+    "authored": {
+      "n": 33,
+      "has_gold": 0.9696969696969697,
+      "top1": 0.9696969696969697,
+      "top3": 0.9696969696969697,
+      "live_top1": 0.9696969696969697,
+      "applied_correct": 0.9696969696969697,
+      "overcorrection_rate": null,
+      "sentence_exact": null,
+      "mean_ms": 12.279002514498478
+    },
+    "authored_genitive": {
+      "n": 16,
+      "has_gold": 0.9375,
+      "top1": 0.9375,
+      "top3": 0.9375,
+      "live_top1": 0.9375,
+      "applied_correct": 0.9375
+    },
+    "authored_dative": {
+      "n": 17,
+      "has_gold": 1.0,
+      "top1": 1.0,
+      "top3": 1.0,
+      "live_top1": 1.0,
+      "applied_correct": 1.0
+    },
+    "authored_clean": {
+      "n": 24,
+      "flagged": 0,
+      "changed": 0
+    }
+  }
+}

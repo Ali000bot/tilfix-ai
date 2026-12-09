@@ -69,6 +69,12 @@ def test_bundled_model_and_api():
         result = client.post("/api/correct", json={"model": "context", "text": "Ертен митинг."})
         assert result.status_code == 200
         assert any(s["original"] == "Ертен" for s in result.json()["suggestions"])
+        ending = client.post("/api/correct", json={"text": "Бүгін банкқа барамын."}).json()
+        assert ending["text"] == "Бүгін банкке барамын."
+        assert "dative ending" in ending["suggestions"][0]["reason"]
+        if Path("results/loan_morphology_comparison.json").is_file():
+            comparison = client.get("/api/metrics").json()["loan_morphology"]
+            assert comparison["before"]["natural_krcs"]["n"] == comparison["after"]["natural_krcs"]["n"]
         assert client.post("/api/correct", json={"model": "bad", "text": "мәтін"}).status_code == 422
         assert client.post("/api/correct", json={"text": "а" * 3501}).status_code == 422
         if Path("frontend/dist").exists():

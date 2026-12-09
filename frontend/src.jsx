@@ -6,6 +6,7 @@ const examples = [
   'Ертен универге барам, потом митинг болады. Проектти жиберші.',
   'Мен бугин занятиеге кешигип калдым. Потом сени кутем.',
   'Салем! Zoom-ға кіресің бе? Домашканы жасап болдын ба?',
+  'Бүгін банкқа барамын. Клубдын кестесі өзгерді.',
 ]
 const models = {
   context: 'Context n-gram',
@@ -61,8 +62,16 @@ function Benchmark({ data }) {
   if (!data) return <div className="card empty">Loading benchmark…</div>
   const rows = data.models.filter(r => r.set === dataset && (ablation || models[r.model]))
   const percent = value => value === null ? '—' : (100 * value).toFixed(1) + '%'
+  const morphology = data.loan_morphology
+  const loanSets = {
+    natural_krcs: 'Natural KRCS, all errors', natural_suffix: 'Natural KRCS, suffix-only errors',
+    synthetic: 'Original synthetic test', authored_genitive: 'Written genitive cases',
+    authored_dative: 'Written dative cases',
+  }
+  const comparison = (datasetKey, field) =>
+    percent(morphology.before[datasetKey][field]) + ' → ' + percent(morphology.after[datasetKey][field])
   return <section className="card benchmark">
-    <div className="card-head"><b>Held-out evaluation</b>
+    <div className="card-head"><b>Original model benchmark</b>
       <select aria-label="Evaluation dataset" value={dataset} onChange={e => setDataset(e.target.value)}>
         <option value="natural_krcs">Natural KRCS typos</option>
         <option value="synthetic">Synthetic test</option>
@@ -75,6 +84,20 @@ function Benchmark({ data }) {
           <td>{percent(row.top1)}</td><td>{percent(row.top3)}</td><td>{percent(row.applied_correct)}</td>
           <td>{percent(row.has_gold)}</td><td>{percent(row.overcorrection_rate)}</td></tr>)}</tbody></table></div>
     </div>
+    {morphology && <>
+      <div className="card-head"><b>Genitive and dative morphology</b></div>
+      <div className="benchmark-body">
+        <p>Context n-gram with the same weights, before → after adding case generation.</p>
+        <div className="scroll"><table>
+          <thead><tr><th>Test set</th><th>Targets</th><th>Pool recall</th><th>Top-1</th><th>Applied</th></tr></thead>
+          <tbody>{Object.entries(loanSets).map(([key, label]) => <tr key={key}>
+            <th>{label}</th><td>{morphology.after[key].n}</td><td>{comparison(key, 'has_gold')}</td>
+            <td>{comparison(key, 'top1')}</td><td>{comparison(key, 'applied_correct')}</td>
+          </tr>)}</tbody>
+        </table></div>
+        <p>Correct target spans changed automatically on written clean examples: {morphology.before.authored_clean.changed} → {morphology.after.authored_clean.changed} of {morphology.after.authored_clean.n}.</p>
+      </div>
+    </>}
   </section>
 }
 
@@ -209,7 +232,7 @@ function App() {
           </aside>
         </div>
         <div className="extras"><span>Try an example</span>{examples.map((sample, i) =>
-          <button key={sample} onClick={() => { reset(); setText(sample) }}>{['Campus', 'Class', 'Chat'][i]}</button>)}</div>
+          <button key={sample} onClick={() => { reset(); setText(sample) }}>{['Campus', 'Class', 'Chat', 'Case endings'][i]}</button>)}</div>
         {result && <section className="card comparison">
           <div className="card-head"><b>Model comparison</b><button className="secondary" onClick={compare}>Compare with {model === 'baseline' ? 'context' : 'baseline'} <Icon name="arrow" size={15}/></button></div>
           {comparison && <div className="compare-grid">

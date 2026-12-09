@@ -1,0 +1,49 @@
+version,id,text,observed,start,end,gold,category,domain,flagged,changed,automatic_output
+before,k01,Абзацтың соңғы сөйлемін оқыдым.,Абзацтың,0,8,Абзацтың,keep,author_written,False,False,Абзацтың
+before,k02,Біз романның авторын білдік.,романның,4,12,романның,keep,author_written,False,False,романның
+before,k03,Клубтың мүшелері жиналды.,Клубтың,0,7,Клубтың,keep,author_written,False,False,Клубтың
+before,k04,Школаның ауласы кең.,Школаның,0,8,Школаның,keep,author_written,True,False,Школаның
+before,k05,Портфельдің түсі қара.,Портфельдің,0,11,Портфельдің,keep,author_written,False,False,Портфельдің
+before,k06,Бүгін магазиннің есігі жабық.,магазиннің,6,16,магазиннің,keep,author_written,True,True,магазинное
+before,k07,Банкке ертерек барайық.,Банкке,0,6,Банкке,keep,author_written,True,False,Банкке
+before,k08,Кешке паркке серуенге шығамыз.,паркке,6,12,паркке,keep,author_written,True,True,парке
+before,k09,Досым заводқа кетті.,заводқа,6,13,заводқа,keep,author_written,False,False,заводқа
+before,k10,Кабинетке қазір кіріңіз.,Кабинетке,0,9,Кабинетке,keep,author_written,False,False,Кабинетке
+before,k11,Компьютерге жаңа файл жүктедім.,Компьютерге,0,11,Компьютерге,keep,author_written,False,False,Компьютерге
+before,k12,Кітапты портфельге салдым.,портфельге,8,18,портфельге,keep,author_written,False,False,портфельге
+before,k13,Бүгін кафеге барамын.,кафеге,6,12,кафеге,keep,author_written,False,False,кафеге
+before,k14,Мына банка бос тұр.,банка,5,10,банка,keep,author_written,False,False,банка
+before,k15,В этом парке очень тихо.,парке,7,12,парке,keep,author_written,False,False,парке
+before,k16,Письмо пришло из клуба.,клуба,17,22,клуба,keep,author_written,False,False,клуба
+before,k17,Он подошёл к двери.,двери,13,18,двери,keep,author_written,False,False,двери
+before,k18,Бүгін занятиеге ерте келдім.,занятиеге,6,15,занятиеге,keep,author_written,False,False,занятиеге
+before,k19,https://example.com/клубга ашылды.,https://example.com/клубга,0,26,https://example.com/клубга,keep,author_written,False,False,https://example.com/клубга
+before,k20,@клубга хабарлама жібердім.,@клубга,0,7,@клубга,keep,author_written,False,False,@клубга
+before,k21,Біз КЛУБГА деген команданы таңдадық.,КЛУБГА,4,10,КЛУБГА,keep,author_written,False,False,КЛУБГА
+before,k22,Бұл чатка деген атау.,чатка,4,9,чатка,keep,author_written,False,False,чатка
+before,k23,Ертең медальға таласамыз.,медальға,6,14,медальға,keep,author_written,False,False,медальға
+before,k24,Термин `банкқа` кодта сақталған.,`банкқа`,7,15,`банкқа`,keep,author_written,False,False,`банкқа`
+after,k01,Абзацтың соңғы сөйлемін оқыдым.,Абзацтың,0,8,Абзацтың,keep,author_written,False,False,Абзацтың
+after,k02,Біз романның авторын білдік.,романның,4,12,романның,keep,author_written,False,False,романның
+after,k03,Клубтың мүшелері жиналды.,Клубтың,0,7,Клубтың,keep,author_written,False,False,Клубтың
+after,k04,Школаның ауласы кең.,Школаның,0,8,Школаның,keep,author_written,False,False,Школаның
+after,k05,Портфельдің түсі қара.,Портфельдің,0,11,Портфельдің,keep,author_written,False,False,Портфельдің
+after,k06,Бүгін магазиннің есігі жабық.,магазиннің,6,16,магазиннің,keep,author_written,False,False,магазиннің
+after,k07,Банкке ертерек барайық.,Банкке,0,6,Банкке,keep,author_written,False,False,Банкке
+after,k08,Кешке паркке серуенге шығамыз.,паркке,6,12,паркке,keep,author_written,False,False,паркке
+after,k09,Досым заводқа кетті.,заводқа,6,13,заводқа,keep,author_written,False,False,заводқа
+after,k10,Кабинетке қазір кіріңіз.,Кабинетке,0,9,Кабинетке,keep,author_written,False,False,Кабинетке
+after,k11,Компьютерге жаңа файл жүктедім.,Компьютерге,0,11,Компьютерге,keep,author_written,False,False,Компьютерге
+after,k12,Кітапты портфельге салдым.,портфельге,8,18,портфельге,keep,author_written,False,False,портфельге
+after,k13,Бүгін кафеге барамын.,кафеге,6,12,кафеге,keep,author_written,False,False,кафеге
+after,k14,Мына банка бос тұр.,банка,5,10,банка,keep,author_written,False,False,банка
+after,k15,В этом парке очень тихо.,парке,7,12,парке,keep,author_written,False,False,парке
+after,k16,Письмо пришло из клуба.,клуба,17,22,клуба,keep,author_written,False,False,клуба
+after,k17,Он подошёл к двери.,двери,13,18,двери,keep,author_written,False,False,двери
+after,k18,Бүгін занятиеге ерте келдім.,занятиеге,6,15,занятиеге,keep,author_written,False,False,занятиеге
+after,k19,https://example.com/клубга ашылды.,https://example.com/клубга,0,26,https://example.com/клубга,keep,author_written,False,False,https://example.com/клубга
+after,k20,@клубга хабарлама жібердім.,@клубга,0,7,@клубга,keep,author_written,False,False,@клубга
+after,k21,Біз КЛУБГА деген команданы таңдадық.,КЛУБГА,4,10,КЛУБГА,keep,author_written,False,False,КЛУБГА
+after,k22,Бұл чатка деген атау.,чатка,4,9,чатка,keep,author_written,False,False,чатка
+after,k23,Ертең медальға таласамыз.,медальға,6,14,медальға,keep,author_written,False,False,медальға
+after,k24,Термин `банкқа` кодта сақталған.,`банкқа`,7,15,`банкқа`,keep,author_written,False,False,`банкқа`
