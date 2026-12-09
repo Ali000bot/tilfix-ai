@@ -26,12 +26,12 @@ async function api(path, payload, signal) {
 
 function Icon({ name, size = 20 }) {
   const paths = {
-    logo: 'M5 4h14M12 4v16M6 13l3 3 9-8',
     edit: 'M4 20h5L20 9l-5-5L4 15v5Zm9-14 5 5',
     stats: 'M4 20h16M7 16v-4m5 4V7m5 9V4',
     copy: 'M9 8h11v12H9zM15 8V4H4v12h5',
     arrow: 'M5 12h14m-5-5 5 5-5 5',
-    spark: 'M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3',
+    turn: 'M5 5v7a4 4 0 0 0 4 4h11m-5-5 5 5-5 5',
+    proof: 'm3 15 5-9 5 9M5 12h6m3 4 2 2 5-6M3 20h10',
     check: 'm5 12 4 4L19 6',
   }
   return <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
@@ -54,6 +54,19 @@ function Review({ text, suggestions, decisions, active, onFocus }) {
     })}
     {chars.slice(cursor).join('')}
   </div>
+}
+
+function CaseSpecimen({ onTry }) {
+  return <button type="button" className="specimen" onClick={onTry} aria-label="Try the dative case example">
+    <span className="specimen-label">Dative case <Icon name="turn" size={17}/></span>
+    <span className="specimen-type" aria-hidden="true">
+      <s lang="kk">қа</s><span className="specimen-arrow">→</span><b lang="kk">ке</b>
+    </span>
+    <span className="specimen-foot">
+      <span lang="kk"><s>банкқа</s> → <strong>банкке</strong></span>
+      <span className="specimen-action">Try example <Icon name="arrow" size={16}/></span>
+    </span>
+  </button>
 }
 
 function Benchmark({ data }) {
@@ -127,6 +140,11 @@ function App() {
     currentRequest.current?.abort()
     setResult(null); setComparison(null); setDecisions({}); setActive(null); setMode('input'); setError(''); setBusy(false)
   }
+  function selectExample(sample) {
+    reset()
+    setText(sample)
+    requestAnimationFrame(() => editor.current?.focus())
+  }
   async function check() {
     const controller = new AbortController()
     currentRequest.current?.abort()
@@ -176,47 +194,56 @@ function App() {
 
   return <>
     <header className="top"><div className="top-inner">
-      <a href="/" className="brand"><span className="brand-mark"><Icon name="logo"/></span>TilFix <span>AI</span></a>
+      <a href="/" className="brand"><span className="brand-mark" aria-hidden="true">Т</span><span>TilFix <small>AI</small></span></a>
       <nav aria-label="Main navigation">
-        <button className={tab === 'editor' ? 'selected' : ''} onClick={() => setTab('editor')}><Icon name="edit" size={16}/> Editor</button>
-        <button className={tab === 'benchmark' ? 'selected' : ''} onClick={() => setTab('benchmark')}><Icon name="stats" size={17}/> Benchmark</button>
+        <button aria-current={tab === 'editor' ? 'page' : undefined} onClick={() => setTab('editor')}><Icon name="edit" size={16}/> Editor</button>
+        <button aria-current={tab === 'benchmark' ? 'page' : undefined} onClick={() => setTab('benchmark')}><Icon name="stats" size={17}/> Benchmark</button>
       </nav>
     </div></header>
     <main>
-      <section className="intro">
-        <div className="eyebrow"><span/> KAZAKH / RUSSIAN</div>
-        <h1>{tab === 'editor' ? 'Mixed-language spell check' : 'How the models compare'}</h1>
-        <p>{tab === 'editor' ? 'Review spelling suggestions for text that switches between Kazakh and Russian.' :
-          'Explore measured results on synthetic typos and naturally occurring errors.'}</p>
-      </section>
+      {tab === 'editor' ? <section className="intro">
+        <div className="intro-copy">
+          <div className="language-pair"><span lang="kk">Қазақша</span> <span className="pair-plus">+</span> <span lang="ru">Русский</span></div>
+          <h1>Mixed-language <em>spell check.</em></h1>
+          <p>Restore Kazakh letters, check case endings, and review each edit in context.</p>
+        </div>
+        <CaseSpecimen onTry={() => selectExample(examples[3])}/>
+      </section> : <section className="intro report-intro">
+        <div className="intro-copy">
+          <h1>Model <em>benchmark.</em></h1>
+          <p>Compare measured accuracy on generated typos and annotated messages.</p>
+        </div>
+      </section>}
       {error && <p className="error" role="alert">{error}</p>}
       {tab === 'benchmark' ? <Benchmark data={metrics}/> : <>
         <div className="workspace">
-          <section className="card document">
-            <div className="card-head"><b>Your text</b>
-              <label className="model-select"><span>Model</span><select value={model} onChange={e => { reset(); setModel(e.target.value) }}>
+          <section className="card document" aria-label="Proofreading editor">
+            <div className="card-head"><h2>Your text</h2>
+              <label className="model-select"><span>Model</span><select aria-label="Model" value={model} onChange={e => { reset(); setModel(e.target.value) }}>
                 {Object.entries(models).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
               </select></label>
             </div>
             <div className="views">
-              <button className={mode === 'input' ? 'selected' : ''} onClick={() => { setMode('input'); setTimeout(() => editor.current?.focus(), 0) }}>Input</button>
-              <button className={mode === 'review' ? 'selected' : ''} disabled={!result} onClick={() => setMode('review')}>Review</button>
+              <button className={mode === 'input' ? 'selected' : ''} aria-pressed={mode === 'input'} onClick={() => { setMode('input'); setTimeout(() => editor.current?.focus(), 0) }}>Input</button>
+              <button className={mode === 'review' ? 'selected' : ''} aria-pressed={mode === 'review'} disabled={!result} onClick={() => setMode('review')}>Review</button>
               {result && <button className="copy" onClick={copy}><Icon name="copy" size={16}/>{copied ? 'Copied' : 'Copy text'}</button>}
             </div>
-            {mode === 'input' ? <textarea aria-label="Text to check" ref={editor} value={text} spellCheck={false}
-              onChange={e => { reset(); setText(e.target.value) }} placeholder="Type or paste your message…" /> :
-              <Review text={text} suggestions={suggestions} decisions={decisions} active={active} onFocus={focus}/>}
+            <div className="proof-sheet">
+              {mode === 'input' ? <textarea aria-label="Text to check" ref={editor} value={text} spellCheck={false}
+                onChange={e => { reset(); setText(e.target.value) }} placeholder="Type or paste your message…" /> :
+                <Review text={text} suggestions={suggestions} decisions={decisions} active={active} onFocus={focus}/>}
+            </div>
             <div className="editor-footer">
               <span className={count > 3500 ? 'error' : 'muted'}>{count.toLocaleString()} / 3,500 characters</span>
               <button className="primary" onClick={check} disabled={busy || !text.trim() || count > 3500}>
-                <Icon name="spark" size={16}/>{busy ? 'Checking…' : 'Check spelling'}
+                {busy ? 'Checking…' : 'Check spelling'}<Icon name="arrow" size={18}/>
               </button>
             </div>
           </section>
-          <aside className="card side">
-            <div className="card-head"><b>Suggestions</b>{result && <span className="count" aria-label={pending + ' pending suggestions'}>{pending}</span>}</div>
-            {!result && <div className="empty"><span className="empty-icon"><Icon name="spark" size={24}/></span><strong>Ready to check</strong>
-              <p>Spelling suggestions will appear here after you check your text.</p></div>}
+          <aside className="card side" aria-label="Suggestions" aria-live="polite">
+            <div className="card-head"><h2>Margin notes</h2>{result && <span className="count" aria-label={pending + ' pending suggestions'}>{pending}</span>}</div>
+            {!result && <div className="empty"><span className="empty-icon"><Icon name="proof" size={33}/></span><strong>Ready to check</strong>
+              <p>Check your text to see spelling suggestions here.</p></div>}
             {result && !suggestions.length && <div className="empty"><span className="empty-icon"><Icon name="check"/></span><strong>No suggestions</strong></div>}
             {suggestions.length > 0 && <div className="suggestions">
               {suggestions.map(item => <article key={item.start} ref={el => { if (el) cards.current.set(item.start, el); else cards.current.delete(item.start) }}
@@ -232,7 +259,7 @@ function App() {
           </aside>
         </div>
         <div className="extras"><span>Try an example</span>{examples.map((sample, i) =>
-          <button key={sample} onClick={() => { reset(); setText(sample) }}>{['Campus', 'Class', 'Chat', 'Case endings'][i]}</button>)}</div>
+          <button key={sample} onClick={() => selectExample(sample)}>{['Campus', 'Class', 'Chat', 'Case endings'][i]}<span aria-hidden="true">↗</span></button>)}</div>
         {result && <section className="card comparison">
           <div className="card-head"><b>Model comparison</b><button className="secondary" onClick={compare}>Compare with {model === 'baseline' ? 'context' : 'baseline'} <Icon name="arrow" size={15}/></button></div>
           {comparison && <div className="compare-grid">
